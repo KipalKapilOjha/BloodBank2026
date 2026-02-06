@@ -1,0 +1,88 @@
+{% extends 'app/base.html' %}
+
+{% block title %}My Profile - Blood Bank{% endblock %}
+
+{% block content %}
+<main class="hero" style="padding: 60px 0 40px;">
+  <div class="container">
+    <div class="section-head">
+      <h2>My Profile</h2>
+      <p>{{ user.first_name }}'s Dashboard</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+      <!-- Profile Info -->
+      <div class="card">
+        <h3>Account Information</h3>
+        <div style="line-height: 2;">
+          <strong>Name:</strong> {{ user.first_name }} {{ user.last_name }}<br>
+          <strong>Email:</strong> {{ user.email }}<br>
+          <strong>Member Since:</strong> {{ user.date_joined|date:"M d, Y" }}
+        </div>
+      </div>
+
+      <!-- Donor Status -->
+      <div class="card">
+        <h3>Donor Status</h3>
+        {% if donor %}
+          <div style="line-height: 2;">
+            <strong style="color: #22c55e;">✓ Registered Donor</strong><br>
+            <strong>Blood Group:</strong> {{ donor.blood_group }}<br>
+            <strong>Phone:</strong> {{ donor.phone }}<br>
+            <strong>Last Donation:</strong> {{ donor.last_donation|date:"M d, Y"|default:"Never" }}
+          </div>
+        {% else %}
+          <div style="color: var(--muted); margin-bottom: 12px;">
+            You are not registered as a donor yet.
+          </div>
+          <a href="{% url 'become_donor' %}" class="btn primary">Register as Donor</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- My Requests -->
+    <div class="card" style="margin-top: 24px;">
+      <h3>My Blood Requests</h3>
+      {% if requests %}
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--line);">
+                <th style="padding: 12px; text-align: left;">Blood Group</th>
+                <th style="padding: 12px; text-align: left;">Units</th>
+                <th style="padding: 12px; text-align: left;">City</th>
+                <th style="padding: 12px; text-align: left;">Status</th>
+                <th style="padding: 12px; text-align: left;">Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for req in requests %}
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 12px;">{{ req.blood_group }}</td>
+                  <td style="padding: 12px;">{{ req.units }}</td>
+                  <td style="padding: 12px;">{{ req.get_city_display }}</td>
+                  <td style="padding: 12px;">
+                    {% if req.status == 'approved' %}
+                      <span style="color: #22c55e;">✓ {{ req.get_status_display }}</span>
+                    {% elif req.status == 'pending' %}
+                      <span style="color: #f59e0b;">⟳ {{ req.get_status_display }}</span>
+                    {% else %}
+                      <span style="color: #dc2626;">✗ {{ req.get_status_display }}</span>
+                    {% endif %}
+                  </td>
+                  <td style="padding: 12px;">{{ req.created_at|date:"M d, Y" }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div style="color: var(--muted); text-align: center; padding: 24px;">
+          <p>No requests yet.</p>
+          <a href="{% url 'request_blood' %}" class="btn primary">Make a Request</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</main>
+{% endblock %}

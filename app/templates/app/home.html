@@ -1,0 +1,178 @@
+{% extends 'app/base.html' %}
+
+{% block title %}Home - Blood Bank Management{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<main class="hero">
+  <div class="container hero-grid">
+    <section class="hero-left">
+      <div class="pill">
+        <span class="dot"></span>
+        Fast • Secure • Reliable Blood Coordination
+      </div>
+
+      <h1>
+        Save lives with a smarter
+        <span class="grad">Blood Bank</span>
+        system.
+      </h1>
+
+      <p class="sub">
+        Find donors, manage requests, track availability, and coordinate blood campaigns—
+        all in one simple interface.
+      </p>
+
+      <div class="hero-cta">
+        {% if user.is_authenticated %}
+          <a href="{% url 'request_blood' %}" class="btn primary">Request Blood</a>
+          <a href="{% url 'become_donor' %}" class="btn soft">Become Donor</a>
+        {% else %}
+          <a href="{% url 'login' %}" class="btn primary">Get Started</a>
+          <a href="{% url 'register' %}" class="btn soft">Register Now</a>
+        {% endif %}
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-num">{{ total_requests }}</div>
+          <div class="stat-label">Requests processed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">{{ active_donors }}</div>
+          <div class="stat-label">Active donors</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">1,248</div>
+          <div class="stat-label">Lives saved</div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="hero-right">
+      <div class="glass-card">
+        <div class="glass-head">
+          <div>
+            <h3>⊕ Blood Bank Info</h3>
+            <p>Find nearest center</p>
+          </div>
+          <span class="badge">Live</span>
+        </div>
+
+        <div class="mini-sep"></div>
+
+        <div class="mini">
+          <div class="mini-row">
+            <span class="mini-k">📌 Nearest Center</span>
+            <span class="mini-v">Delhi • 2.1km</span>
+          </div>
+          <div class="mini-row">
+            <span class="mini-k">☎ Emergency Hotline</span>
+            <span class="mini-v"><a href="tel:+919876543210">+91 98765 43210</a></span>
+          </div>
+          <div class="mini-row">
+            <span class="mini-k">⌚ Opening Hours</span>
+            <span class="mini-v">9 AM - 6 PM Daily</span>
+          </div>
+          <div class="mini-row">
+            <span class="mini-k">✦ Blood Groups</span>
+            <span class="mini-v">All types available</span>
+          </div>
+        </div>
+
+        <div class="mini-sep"></div>
+
+        <div style="margin-top:16px;">
+          <h4 style="margin:0 0 12px; font-size:13px; color: var(--muted); text-transform:uppercase; font-weight:800;">Stock Availability</h4>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+            <div style="background: rgba(34,197,94,.1); border:1px solid rgba(34,197,94,.35); border-radius:12px; padding:10px; text-align:center;">
+              <div style="font-size:20px; font-weight:900; color:#22c55e;">85%</div>
+              <div style="font-size:11px; color: var(--muted);">Blood Available</div>
+            </div>
+            <div style="background: rgba(245,158,11,.1); border:1px solid rgba(245,158,11,.35); border-radius:12px; padding:10px; text-align:center;">
+              <div style="font-size:20px; font-weight:900; color:#f59e0b;">12h</div>
+              <div style="font-size:11px; color: var(--muted);">Avg Response</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <h4 style="margin:0 0 12px; font-size:13px; color: var(--muted); text-transform:uppercase; font-weight:800;">Blood Group Chart</h4>
+          <div style="display:flex; align-items:flex-end; justify-content:space-around; height:60px; gap:6px;">
+            <div style="flex:1; background: linear-gradient(180deg, #dc2626, #ef4444); border-radius:6px; height:85%; opacity:0.9;" title="O+"></div>
+            <div style="flex:1; background: linear-gradient(180deg, #dc2626, #ef4444); border-radius:6px; height:65%;" title="A+"></div>
+            <div style="flex:1; background: linear-gradient(180deg, #dc2626, #ef4444); border-radius:6px; height:55%;" title="B+"></div>
+            <div style="flex:1; background: linear-gradient(180deg, #dc2626, #ef4444); border-radius:6px; height:75%;" title="AB+"></div>
+          </div>
+          <div style="display:flex; justify-content:space-around; margin-top:6px; font-size:10px; color: var(--muted); font-weight:700;">
+            <span>O+</span>
+            <span>A+</span>
+            <span>B+</span>
+            <span>AB+</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<!-- Campaigns -->
+<section class="section" id="campaigns">
+  <div class="container">
+    <div class="section-head">
+      <h2>Upcoming Campaigns</h2>
+      <p>Join a drive and make a direct impact.</p>
+    </div>
+
+    <div class="campaign-grid">
+      {% for campaign in campaigns %}
+        <article class="camp">
+          <div style="width:100%; height:200px; border-radius:16px; margin-bottom:12px; background: linear-gradient(135deg, #dc2626, #ef4444); display:flex; align-items:center; justify-content:center; font-size:80px;">
+            ⊕
+          </div>
+          <h3>{{ campaign.title }}</h3>
+          <p>{{ campaign.description }}</p>
+          <div class="camp-meta">
+            <span class="tag accent">📅 {{ campaign.date }}</span>
+            <span class="tag">📍 {{ campaign.place }}</span>
+            <span class="tag">🏷️ {{ campaign.tag }}</span>
+          </div>
+          <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+            {% if user.is_authenticated %}
+              <button class="btn primary" onclick="alert('Thanks for your interest!')">Join</button>
+              <button class="btn ghost" onclick="alert('Reminder set!')">Remind me</button>
+            {% else %}
+              <a href="{% url 'login' %}" class="btn primary">Login to Join</a>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Blood Bank Info Section -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>About Blood Donation</h2>
+      <p>Every drop counts. Here's why blood donation matters.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px; align-items:center;">
+      <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=500&h=400&fit=crop" alt="Blood donation process" style="width:100%; border-radius:18px; object-fit:cover;">
+      <div>
+        <h3 style="margin-top:0">Why Donate Blood?</h3>
+        <ul style="color: var(--muted); line-height:2; font-size:15px;">
+          <li>✓ Save up to 3 lives with one donation</li>
+          <li>✓ Helps patients in emergency situations</li>
+          <li>✓ Supports cancer & surgery patients</li>
+          <li>✓ Quick 30-minute process</li>
+          <li>✓ Free health screening included</li>
+          <li>✓ Get refreshments after donation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

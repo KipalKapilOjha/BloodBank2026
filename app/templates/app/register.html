@@ -1,0 +1,55 @@
+{% extends 'app/base.html' %}
+
+{% block title %}Register - Blood Bank{% endblock %}
+
+{% block content %}
+<main class="hero" style="padding: 60px 0 40px;">
+  <div class="container">
+    <div style="max-width: 600px; margin: 0 auto;">
+      <div class="section-head">
+        <h2>Register Account</h2>
+        <p>Create your account to get started</p>
+      </div>
+
+      <form method="post" class="card">
+        {% csrf_token %}
+        
+        <div class="field">
+          <label>Full Name</label>
+          {{ form.first_name }}
+          {% if form.first_name.errors %}
+            <span style="color: #dc2626;">{{ form.first_name.errors }}</span>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label>Email</label>
+          {{ form.email }}
+          {% if form.email.errors %}
+            <span style="color: #dc2626;">{{ form.email.errors }}</span>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label>Password</label>
+          {{ form.password1 }}
+          {% if form.password1.errors %}
+            <span style="color: #dc2626;">{{ form.password1.errors }}</span>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label>Confirm Password</label>
+          {{ form.password2 }}
+          {% if form.password2.errors %}
+            <span style="color: #dc2626;">{{ form.password2.errors }}</span>
+          {% endif %}
+        </div>
+
+        <button type="submit" class="btn primary">Create Account</button>
+        <a href="{% url 'login' %}" class="btn ghost">Already have account?</a>
+      </form>
+    </div>
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'app/base.html' %}
+
+{% block title %}Login - Blood Bank{% endblock %}
+
+{% block content %}
+<main class="hero" style="padding: 60px 0 40px;">
+  <div class="container">
+    <div style="max-width: 600px; margin: 0 auto;">
+      <div class="section-head">
+        <h2>Login</h2>
+        <p>Access your account</p>
+      </div>
+
+      <form method="post" class="card">
+        {% csrf_token %}
+        
+        <div class="field">
+          <label>Email</label>
+          {{ form.email }}
+        </div>
+
+        <div class="field">
+          <label>Password</label>
+          {{ form.password }}
+        </div>
+
+        {% if form.non_field_errors %}
+          <div style="color: #dc2626; margin-bottom: 16px;">
+            {{ form.non_field_errors }}
+          </div>
+        {% endif %}
+
+        <button type="submit" class="btn primary">Login</button>
+        <a href="{% url 'register' %}" class="btn ghost">Create account</a>
+      </form>
+    </div>
+  </div>
+</main>
+{% endblock %}

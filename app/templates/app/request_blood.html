@@ -1,0 +1,49 @@
+{% extends 'app/base.html' %}
+
+{% block title %}Request Blood - Blood Bank{% endblock %}
+
+{% block content %}
+<main class="hero" style="padding: 60px 0 40px;">
+  <div class="container">
+    <div style="max-width: 600px; margin: 0 auto;">
+      <div class="section-head">
+        <h2>Request Blood</h2>
+        <p>Submit a blood request form</p>
+      </div>
+
+      <form method="post" class="card">
+        {% csrf_token %}
+        
+        <div class="field">
+          <label>Blood Group</label>
+          {{ form.blood_group }}
+        </div>
+
+        <div class="field">
+          <label>Units Needed</label>
+          {{ form.units }}
+        </div>
+
+        <div class="field">
+          <label>City</label>
+          {{ form.city }}
+        </div>
+
+        <div class="field">
+          <label>Reason</label>
+          {{ form.reason }}
+        </div>
+
+        {% if form.non_field_errors %}
+          <div style="color: #dc2626; margin-bottom: 16px;">
+            {{ form.non_field_errors }}
+          </div>
+        {% endif %}
+
+        <button type="submit" class="btn primary">Submit Request</button>
+        <a href="{% url 'home' %}" class="btn ghost">Cancel</a>
+      </form>
+    </div>
+  </div>
+</main>
+{% endblock %}

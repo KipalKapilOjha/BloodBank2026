@@ -1,0 +1,44 @@
+{% extends 'app/base.html' %}
+
+{% block title %}Become Donor - Blood Bank{% endblock %}
+
+{% block content %}
+<main class="hero" style="padding: 60px 0 40px;">
+  <div class="container">
+    <div style="max-width: 600px; margin: 0 auto;">
+      <div class="section-head">
+        <h2>Register as Donor</h2>
+        <p>Help us save lives</p>
+      </div>
+
+      <form method="post" class="card">
+        {% csrf_token %}
+        
+        <div class="field">
+          <label>Blood Group</label>
+          {{ form.blood_group }}
+        </div>
+
+        <div class="field">
+          <label>Phone Number</label>
+          {{ form.phone }}
+        </div>
+
+        <div class="field">
+          <label>Address</label>
+          {{ form.address }}
+        </div>
+
+        {% if form.non_field_errors %}
+          <div style="color: #dc2626; margin-bottom: 16px;">
+            {{ form.non_field_errors }}
+          </div>
+        {% endif %}
+
+        <button type="submit" class="btn primary">Register as Donor</button>
+        <a href="{% url 'home' %}" class="btn ghost">Cancel</a>
+      </form>
+    </div>
+  </div>
+</main>
+{% endblock %}

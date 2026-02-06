@@ -1,0 +1,56 @@
+{% extends 'app/base.html' %}
+
+{% block title %}My Requests - Blood Bank{% endblock %}
+
+{% block content %}
+<main class="hero" style="padding: 60px 0 40px;">
+  <div class="container">
+    <div class="section-head">
+      <h2>My Blood Requests</h2>
+      <p>Track your submitted requests</p>
+    </div>
+
+    {% if requests %}
+      <div class="card-grid">
+        {% for req in requests %}
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+              <h3 style="margin: 0;">{{ req.blood_group }}</h3>
+              {% if req.status == 'approved' %}
+                <span style="background: #22c55e; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px;">✓ Approved</span>
+              {% elif req.status == 'pending' %}
+                <span style="background: #f59e0b; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px;">⟳ Pending</span>
+              {% else %}
+                <span style="background: #dc2626; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px;">✗ Rejected</span>
+              {% endif %}
+            </div>
+            
+            <p style="color: var(--muted); margin: 8px 0;">{{ req.reason }}</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; font-size: 14px;">
+              <div>
+                <strong>Units:</strong> {{ req.units }}
+              </div>
+              <div>
+                <strong>City:</strong> {{ req.get_city_display }}
+              </div>
+              <div>
+                <strong>Requested:</strong> {{ req.created_at|date:"M d, Y" }}
+              </div>
+              <div>
+                <strong>Updated:</strong> {{ req.updated_at|date:"M d, Y" }}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="card" style="text-align: center; padding: 60px 20px;">
+        <h3>No requests found</h3>
+        <p style="color: var(--muted);">You haven't submitted any blood requests yet.</p>
+        <a href="{% url 'request_blood' %}" class="btn primary">Make a Request</a>
+      </div>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}
